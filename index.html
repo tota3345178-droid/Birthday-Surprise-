@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Celebrate!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap');
+
+        body {
+            background-color: #fcf8f8;
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            color: #4a2c2a;
+        }
+
+        /* ستيل الكويز */
+        #quiz-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(234, 191, 191, 0.3);
+        }
+
+        h2 { color: #8c52ff; font-size: 22px; }
+        .btn-quiz {
+            display: block;
+            width: 100%;
+            background: #fff;
+            border: 2px solid #eabfbf;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .btn-quiz:hover { background: #fbebeb; }
+        #error-msg { color: #d9534f; margin-top: 10px; display: none; font-weight: bold;}
+
+        /* ستيل المفاجأة (مخفي في الأول) */
+        #surprise-container {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .header-section {
+            margin-top: 40px;
+            background: url('https://www.transparenttextures.com/patterns/confetti.png');
+        }
+        
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #511824;
+            margin-bottom: 5px;
+        }
+        .name-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-style: italic;
+            color: #a64b63;
+            margin-top: 0;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            letter-spacing: 3px;
+            color: #a64b63;
+            text-transform: uppercase;
+            margin-top: 50px;
+        }
+
+        /* الصور */
+        .photo-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        .card {
+            background: white;
+            padding: 10px 10px 20px 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            width: 50%;
+        }
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            object-fit: cover;
+            height: 200px;
+        }
+        .card-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 12px;
+            color: #9c9c9c;
+            margin-top: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* الرسالة */
+        .message-box {
+            max-width: 500px;
+            margin: 40px auto;
+            padding: 0 25px;
+            line-height: 1.8;
+            font-size: 18px;
+            color: #5c3a3a;
+        }
+        .love-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #8c7355;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        /* الفيديو */
+        .video-container {
+            max-width: 500px;
+            margin: 30px auto 60px auto;
+            padding: 0 15px;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* نسبة 16:9 */
+            height: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="quiz-container">
+        <h2 id="question-text">سؤال 1: إيه أكتر أكلة بحبها؟</h2>
+        <div id="options-container">
+            </div>
+        <p id="error-msg">الإجابة غلط! فكر تاني كدة؟ 👀</p>
+    </div>
+
+    <div id="surprise-container">
+        
+        <div class="header-section">
+            <p style="letter-spacing: 3px; color: #a64b63; font-size: 14px;">✦ A CELEBRATION ✦</p>
+            <h1 class="main-title">Let's Celebrate</h1>
+            <h1 class="name-title">Medo! 🎂</h1>
+        </div>
+
+        <p class="section-title">✦ Memories ✦</p>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; color: #3d1b24; font-weight: normal; margin-top: 5px;">Our <i>Beautiful</i> Moments</h2>
+
+        <div class="photo-grid">
+            <div class="card">
+                <img src="pic1.jpg" alt="صورة 1">
+                <div class="card-date">NOV 2024 23</div>
+            </div>
+            <div class="card">
+                <img src="pic2.jpg" alt="صورة 2">
+                <div class="card-date">MAY 2025 7</div>
+            </div>
+        </div>
+
+        <p class="section-title">✦ من القلب ✦</p>
+        <div class="message-box">
+            <p>كل سنة وأنت طيب يا حبيبي، وكل سنة وأنت السند والسعادة اللي بقيت بحس بيها. يارب تفضل دايماً معايا، ونعيش أيام كتير حلوة وخفيفة، وأفضل أشوفك مبسوط ومرتاح طول العمر. ❤️</p>
+            
+            <p class="love-quote">I really can't explain how much you mean to me. With you, everything feels softer, safer, and happier. Your care, your words, and even the smallest details you do always make my heart full.</p>
+        </div>
+
+        <p class="section-title">✦ A MESSAGE ✦</p>
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 28px; color: #3d1b24; font-weight: normal; margin-top: 5px;">🎬 Watch <i>This</i></h2>
+
+        <div class="video-container">
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/اضعطي_هنا_كود_الفيديو" allowfullscreen></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // الأسئلة والاختيارات (تقدري تغيري الكلام والإجابات براحتك)
+        const quizData = [
+            {
+                question: "سؤال 1: إيه أكتر أكلة أنا وبحبها؟",
+                options: ["بيتزا", "ملوخية وفراخ", "برجر"],
+                correct: 1 // الترتيب بيبدأ من 0 (يعني الاختيار الثاني)
+            },
+            {
+                question: "سؤال 2: أول مكان اتStructural اتقابلنا فيه كان فين؟",
+                options: ["الكافيه", "النادي", "البحر"],
+                correct: 2
+            },
+            {
+                question: "سؤال 3: إيه أكتر حاجة بتعصبني؟",
+                options: ["الزن", "الكدب", "التأخير"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            document.getElementById("error-msg").style.display = "none";
+            const currentData = quizData[currentQuestion];
+            document.getElementById("question-text").innerText = currentData.question;
+            
+            const optionsContainer = document.getElementById("options-container");
+            optionsContainer.innerHTML = "";
+            
+            currentData.options.forEach((option, index) => {
+                const button = document.createElement("button");
+                button.classList.add("btn-quiz");
+                button.innerText = option;
+                button.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const currentData = quizData[currentQuestion];
+            if (selectedIndex === currentData.correct) {
+                currentQuestion++;
+                if (currentQuestion < quizData.length) {
+                    loadQuiz();
+                } else {
+                    // الكويز خلص! إخفاء الكويز وإظهار المفاجأة
+                    document.getElementById("quiz-container").style.display = "none";
+                    document.getElementById("surprise-container").style.display = "block";
+                }
+            } else {
+                document.getElementById("error-msg").style.display = "block";
+            }
+        }
+
+        // تشغيل الكويز أول ما الصفحة تفتح
+        loadQuiz();
+    </script>
+</body>
+</html>
